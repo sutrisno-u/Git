@@ -1,0 +1,188 @@
+# Git Basic Commands Cheat Sheet
+
+## 🚀 Setup & Initialization
+
+```bash
+# Configure Git (one-time setup)
+git config --global user.name "Your Name"
+git config --global user.email "your.email@example.com"
+
+# Initialize a new repository
+git init
+
+# Clone an existing repository
+git clone <repository-url>
+
+📝 Making Changes
+# Check repository status
+git status
+
+# Stage changes
+git add <file>              # Stage specific file
+git add .                   # Stage all changes in current directory
+git add -A                  # Stage all changes in entire repo
+
+# Commit changes
+git commit -m "Your commit message"
+
+# View commit history
+git log                     # Full history
+git log --oneline           # Compact view
+git log --graph --oneline   # Visual branch history
+
+🔄 Working with Remote Repositories
+# Add remote repository
+git remote add origin <repository-url>
+
+# View remote repositories
+git remote -v
+
+# Push changes to remote
+git push origin main        # Push to 'main' branch
+git push                    # Push to current branch
+git push -u origin main     # Push and set upstream
+
+# Pull changes from remote
+git pull origin main        # Pull from 'main' branch
+git pull                    # Pull from current branch
+
+# Fetch updates without merging
+git fetch
+
+🌿 Branching & Merging
+# Create a new branch
+git branch <branch-name>
+
+# Switch to a branch
+git checkout <branch-name>
+
+# Create and switch to new branch (shortcut)
+git checkout -b <branch-name>
+
+# List branches
+git branch                  # Local branches
+git branch -a               # All branches (local + remote)
+
+# Merge a branch
+git checkout main
+git merge <branch-name>
+
+# Delete a branch
+git branch -d <branch-name>     # Delete local branch
+git push origin --delete <branch-name>  # Delete remote branch
+
+🔙 Undoing Changes
+# Discard changes in working directory
+git restore <file>          # Discard changes to file
+git checkout -- <file>      # (older command)
+
+# Unstage files
+git restore --staged <file>
+git reset <file>            # (older command)
+
+# Undo last commit (keep changes)
+git reset --soft HEAD~1
+
+# Undo last commit (discard changes) ⚠️
+git reset --hard HEAD~1
+
+# Revert a commit (creates new commit)
+git revert <commit-hash>
+
+📊 Viewing Differences
+# View unstaged changes
+git diff
+
+# View staged changes
+git diff --staged
+git diff --cached
+
+# View changes between branches
+git diff <branch1> <branch2>
+
+# View changes in specific file
+git diff <file>
+
+🎯 Typical Workflow
+# 1. Clone or initialize repository
+git clone <repository-url>
+# OR
+git init
+
+# 2. Create a new branch for feature
+git checkout -b feature-branch
+
+# 3. Make changes to files
+# ... edit files ...
+
+# 4. Check status
+git status
+
+# 5. Stage changes
+git add .
+
+# 6. Commit changes
+git commit -m "Add new feature"
+
+# 7. Push to remote
+git push origin feature-branch
+
+# 8. Switch back to main and merge (after code review)
+git checkout main
+git merge feature-branch
+
+# 9. Push merged changes
+git push origin main
+
+# 10. Delete feature branch
+git branch -d feature-branch
+
+💡 Useful Tips
+# View configuration
+git config --list
+
+# Create alias for commands
+git config --global alias.st status
+git config --global alias.co checkout
+git config --global alias.br branch
+git config --global alias.cm commit
+
+# Stash changes temporarily
+git stash                   # Save changes temporarily
+git stash list              # List stashed changes
+git stash pop               # Apply and remove latest stash
+git stash apply             # Apply latest stash (keep it)
+
+# View file history
+git log --follow <file>
+
+# Search commit messages
+git log --grep="keyword"
+
+# Show specific commit
+git show <commit-hash>
+
+🆘 Help Commands
+# Get help on any command
+git help <command>
+git <command> --help
+
+# Examples:
+git help commit
+git push --help
+
+📌 Common Git States
+    State	                         Description
+Working Directory	            Where you edit files
+Staging Area (Index)	        Where you prepare files for commit
+Repository	                  Where commits are stored
+
+Flow: Working Directory → git add → Staging Area → git commit → Repository
+
+⚠️ Important Notes
+Always git pull before starting work to get latest changes
+Write clear, descriptive commit messages
+Commit often with small, logical changes
+Never force push (git push -f) to shared branches
+Use .gitignore to exclude files from tracking
+
